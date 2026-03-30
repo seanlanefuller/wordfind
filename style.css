@@ -1,0 +1,252 @@
+:root {
+    --bg-color: #000000;
+    --surface-color: #1c1c1e;
+    --text-color: #ffffff;
+    --accent-color: #0a84ff;
+    --secondary-text: #8e8e93;
+    --grid-gap: 2px;
+    --cell-size: min(8vw, 35px);
+    --selected-bg: #30d158;
+    --highlight-bg: #0a84ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+    background-color: var(--bg-color);
+    z-index: 10;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 10;
+}
+
+/* Splash Screen */
+.splash-content {
+    text-align: center;
+}
+
+.splash-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #fff 0%, #8e8e93 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.copyleft {
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.copyleft-symbol {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
+/* Buttons */
+button {
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.primary-btn {
+    background-color: var(--accent-color);
+    color: white;
+    width: 80%;
+    max-width: 300px;
+}
+
+.secondary-btn {
+    background-color: var(--surface-color);
+    color: var(--accent-color);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* Game Screen */
+#game-screen {
+    justify-content: start;
+    padding-top: 20px;
+}
+
+.game-header {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(28, 28, 30, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 0.5px solid #38383a;
+}
+
+.target-word-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 0.7rem;
+    color: var(--secondary-text);
+    letter-spacing: 1px;
+}
+
+#current-word {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+/* Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--grid-gap);
+    background-color: var(--surface-color);
+    /* Grid border effect */
+    padding: var(--grid-gap);
+    border-radius: 12px;
+    margin: 20px auto;
+    touch-action: none;
+    /* Prevent scroll while dragging on grid */
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: min(4vw, 18px);
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background-color 0.1s;
+}
+
+.cell.selected {
+    background-color: rgba(10, 132, 255, 0.3);
+    color: #fff;
+}
+
+.cell.found {
+    background-color: var(--surface-color);
+    color: var(--secondary-text);
+}
+
+/* Success Screen */
+#success-screen {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.success-content {
+    text-align: center;
+    z-index: 20;
+}
+
+#confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Definition Modal */
+.modal-content {
+    background-color: var(--surface-color);
+    padding: 30px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#def-word {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+}
+
+#def-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    max-height: 50vh;
+    overflow-y: auto;
+    text-align: left;
+}
+
+#current-word {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+    text-underline-offset: 4px;
+    transition: opacity 0.2s;
+}
+
+#current-word:active {
+    opacity: 0.7;
+}
